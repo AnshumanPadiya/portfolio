@@ -1,0 +1,75 @@
+---
+title: "AWS SQS Dead Letter Queues"
+date: "2023-06-15"
+summary: "How we used AWS SQS Standard Queues, visibility timeouts, and a Dead Letter Queue to reliably handle failed payment events."
+---
+
+## Intro to AWS SQS
+
+Before we dive into how DLQs are being implemented in our architecture, let's first take a look at how SQS in general works and its key features which we are going to use.
+
+There are broadly two types of queues:
+
+- Standard Queue.
+- FIFO Queue.
+
+In our implementation, we will be using the Standard Queue because of the following reasons:
+
+- Cost-effective (it is about 25% cheaper than FIFO queues).
+- Does not create interdependencies between our services.
+- Allows more messages to be in flight.
+
+You can read more about their differences [over here](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html).
+
+Any SQS queue operates in between two or more instances—in most cases ECS, EC2, or even a Lambda. Its main goal is to transfer messages from one place to another while keeping both services **agnostic** of each other.
+
+### Dead Letter Queue (DLQ)
+
+A Dead Letter Queue (DLQ) is a queue designated as a destination for **messages not successfully processed by the primary queue**. Messages can fail to be processed due to a variety of reasons, such as exceeding the maximum number of retries or processing time limits. When this happens, the message is automatically sent to the DLQ where it can be analyzed and re-processed. This helps to ensure that messages are not lost and can be handled appropriately. DLQs can be configured for both Standard and FIFO queues in AWS SQS.
+
+<Note title="Note">
+  DLQs are created in the same way any normal queue is created—it is just the difference in what we really want to do with it.
+</Note>
+
+**Some additional points:**
+
+- In order for a DLQ to function, it has to be linked with a primary/source queue.
+- Messages from the primary queue will only be sent to its DLQ when the maximum number of **retries** to process the message is exhausted and the message still remains unprocessed for some reason.
+- A DLQ allows us to put the message back into the primary queue via a **redrive policy**.
+
+[Further reading on AWS SQS Dead Letter Queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html).
+
+Okay, now let's get started with our implementation of dead letter queues.
+
+## Implementation: Payment Consumer
+
+```text
+┌──────────────┐       ┌──────────────────┐       ┌──────────────────┐
+│ checkout-api │ ────▶ │ newPaymentQueue  │ ────▶ │ payment-consumer │
+│    (ECS)     │       │ (Standard Queue) │       │      (ECS)       │
+└──────────────┘       └──────────────────┘       └──────────────────┘
+                               ▲                            │
+                               │                            │ max retries (10)
+                         redrive policy                     │ exceeded
+                               │                            ▼
+                               │                  ┌──────────────────┐
+                               └───────────────── │  newPaymentDlq   │ ──▶ Slack Alert
+                                                  │      (DLQ)       │
+                                                  └──────────────────┘
+```
+
+Let's first try to understand what is going on! As you can see, there are 2 ECS services—`checkout-api` and `payment-consumer`—which communicate via `newPaymentQueue`.
+
+1. Here, `checkout-api` pushes the message to `newPaymentQueue`, and `payment-consumer`, as the name suggests, consumes the messages that are inside `newPaymentQueue`. Since we are using a Standard Queue, the processing of the messages may happen in any order.
+2. AWS SQS allows us to set a **visibility timeout** that puts the message in a locked state. Because SQS consumers can use multiple threads to process messages, the visibility timeout basically locks a message for a defined period of time so other threads cannot access it simultaneously.
+3. A processed message then moves forward without any complications. However, if a message fails to be processed and the number of retries reaches its limit—say 10 in our case—the message is automatically moved to `newPaymentDlq`.
+4. After every new entry inside `newPaymentDlq`, a Slack alert is sent to notify the developers.
+5. The messages inside `newPaymentDlq` can be moved back to `newPaymentQueue` (the source/primary queue) using a redrive policy once the underlying issue is fixed.
+
+<FoldRule />
+
+### Sources
+
+- [BitsLovers — AWS SQS Dead Letter Queue](https://www.bitslovers.com/sqs-dead-letter-queue/)
+- [AWS Docs — Amazon SQS Dead-Letter Queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
+- [AWS Docs — What is Amazon Simple Queue Service?](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html)

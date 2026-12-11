@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-parchment: #E3D5BD;
+  --color-parchment-deep: #D8C7AA;
+  --color-ink: #1C1B18;
+  --color-ink-muted: #474239;
+  --color-ink-faint: #595246;
+  --color-ink-accent: #8A4A32;
+}
+
+@layer base {
+  html {
+    background-color: #E3D5BD;
+    color: #1C1B18;
+    font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #E3D5BD;
+    background-image:
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(237, 224, 200, 0.32) 0%,
+        rgba(227, 213, 189, 0) 55%
+      ),
+      radial-gradient(
+        ellipse at 50% 50%,
+        rgba(227, 213, 189, 0) 48%,
+        rgba(126, 98, 62, 0.14) 100%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(28, 27, 24, 0.017) 0px,
+        rgba(28, 27, 24, 0.017) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    background-attachment: fixed;
+    color: #1C1B18;
+    min-height: 100dvh;
+    line-height: 1.75;
+  }
+
+  ::selection {
+    background-color: rgba(138, 74, 50, 0.16);
+    color: #1C1B18;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid rgba(28, 27, 24, 0.55);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Tactile scroll-paper grain + organic cotton-pulp mottling overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.paper-grain::before,
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Fine desaturated fiber grain */
+.paper-grain::before {
+  opacity: 0.085;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.45' intercept='-0.22'/%3E%3CfeFuncG type='linear' slope='1.45' intercept='-0.22'/%3E%3CfeFuncB type='linear' slope='1.45' intercept='-0.22'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Soft low-frequency handmade paper pulp variation */
+.paper-grain::after {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.025' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='480' height='480' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 480px 480px;
+}
+
+/* Subtle editorial ink link treatment */
+.ink-link {
+  color: #1C1B18;
+  text-decoration-line: underline;
+  text-decoration-color: rgba(28, 27, 24, 0.28);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease, opacity 150ms ease;
+}
+
+.ink-link:hover {
+  text-decoration-color: #1C1B18;
+}
