@@ -10,7 +10,7 @@ export const siteConfig = {
   title: "Anshuman Padiya — Software Engineer & Builder",
   description:
     "Hi, I am Anshuman Padiya, a Software Engineer who likes to build and break things, connecting dots across different domains.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://anshumanpadiya.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://anshumanpadiya.in",
   locale: "en_US",
   eyebrow: "Who am I",
   bio: [
