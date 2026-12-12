@@ -27,17 +27,21 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://anshumanpadiya.in
 
-      - name: Deploy out/ to Hostinger public_html
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          security: loose
-          timeout: 180000
-          local-dir: ./out/
-          # Use "./" when using a domain-scoped FTP account (Directory = public_html).
-          # If using the root hosting FTP account instead, change this to "./public_html/".
-          server-dir: ./
-          dangerous-clean-slate: false
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Deploy out/ to Hostinger via lftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" -e "
+            set ftp:ssl-allow true;
+            set ssl:verify-certificate false;
+            set ftp:passive-mode true;
+            set net:max-retries 3;
+            set net:reconnect-interval-base 5;
+            mirror --reverse --delete --verbose --parallel=2 --exclude-glob .htaccess ./out/ ./;
+            bye
+          "
