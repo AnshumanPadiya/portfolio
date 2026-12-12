@@ -33,6 +33,9 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          timeout: 180000
           local-dir: ./out/
           # Use "./" when using a domain-scoped FTP account (Directory = public_html).
           # If using the root hosting FTP account instead, change this to "./public_html/".
