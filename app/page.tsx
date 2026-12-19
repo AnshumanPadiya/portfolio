@@ -1,11 +1,12 @@
 import { Fragment } from "react";
 import { BioTopicsLine } from "@/components/BioTopicsLine";
 import { CopyEmailLink } from "@/components/CopyEmailLink";
+import { InkConstellation } from "@/components/InkConstellation";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { siteConfig } from "@/data/site";
 
 export default function HomePage() {
-  const ruleDelay = 200 + siteConfig.bio.length * 120;
+  const ruleDelay = 260 + siteConfig.bio.length * 120;
 
   return (
     <section
@@ -21,15 +22,17 @@ export default function HomePage() {
       <ScrollReveal delay={100}>
         <h1
           id="who-am-i-heading"
-          className="mb-8 font-serif text-[34px] font-normal tracking-[-0.02em] text-ink sm:text-[40px] leading-[1.2]"
+          className="mb-5 font-serif text-[34px] font-normal tracking-[-0.02em] text-ink sm:text-[40px] leading-[1.2]"
         >
           {siteConfig.fullName}
         </h1>
       </ScrollReveal>
 
+      <InkConstellation />
+
       <div className="w-full space-y-5 text-justify hyphens-auto text-[18px] leading-[1.75] text-ink/90">
         {siteConfig.bio.map((paragraph, index) => (
-          <ScrollReveal key={index} delay={200 + index * 120}>
+          <ScrollReveal key={index} delay={240 + index * 120}>
             {index === siteConfig.bio.length - 1 ? (
               <BioTopicsLine text={paragraph} />
             ) : (

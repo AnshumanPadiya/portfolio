@@ -223,7 +223,7 @@ html[data-theme="dark"] {
   stroke-opacity: 0.9;
 }
 
-/* Hairline pulse ring for DLQ Slack alert */
+/* Hairline pulse ring for DLQ Slack alert & landing constellation */
 @keyframes ink-ping {
   0% {
     opacity: 0.85;
@@ -239,6 +239,28 @@ html[data-theme="dark"] {
   transform-box: fill-box;
   transform-origin: center;
   animation: ink-ping 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hairline ink stroke draw-on for landing constellation */
+@keyframes ink-stroke-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ink-stroke-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: ink-stroke-draw 1100ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--draw-delay, 0ms) backwards;
+}
+
+.constellation-crease {
+  transform-box: view-box;
+  transform-origin: 280px 78px;
 }
 
 /* Unhurried ink-reveal and hairline scroll animations */
@@ -359,7 +381,8 @@ html[data-theme="dark"] {
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-new(root),
-  .ink-ping {
+  .ink-ping,
+  .ink-stroke-draw {
     animation: none;
   }
 
