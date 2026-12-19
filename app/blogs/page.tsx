@@ -1,6 +1,6 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { getAllBlogPosts } from "@/lib/blogs";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function BlogsPage() {
       aria-labelledby="blogs-heading"
       className="mx-auto w-full max-w-[65ch] py-4 text-center sm:py-6"
     >
-      <header className="ink-enter mb-12">
+      <ScrollReveal as="header" className="mb-12">
         <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E594F]">
           Notebook &amp; Essays
         </p>
@@ -27,22 +27,27 @@ export default function BlogsPage() {
         >
           Blogs
         </h1>
-      </header>
+      </ScrollReveal>
 
       {posts.length === 0 ? (
-        <p className="ink-enter text-[17px] italic text-[#4B473F]">
-          No essays published yet. Add a markdown or MDX file to{" "}
-          <code className="font-mono text-[13px] not-italic">content/blogs</code>{" "}
-          to begin.
-        </p>
+        <ScrollReveal delay={90}>
+          <p className="text-[17px] italic text-[#4B473F]">
+            No essays published yet. Add a markdown or MDX file to{" "}
+            <code className="font-mono text-[13px] not-italic">
+              content/blogs
+            </code>{" "}
+            to begin.
+          </p>
+        </ScrollReveal>
       ) : (
-        <ol
-          style={{ "--enter-delay": "60ms" } as CSSProperties}
-          className="ink-enter focus-list divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15"
-        >
-          {posts.map((post) => (
+        <ol className="focus-list divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15">
+          {posts.map((post, index) => (
             <li key={post.slug} className="py-8 sm:py-9">
-              <article className="flex flex-col items-center">
+              <ScrollReveal
+                as="article"
+                delay={index === 0 ? 90 : 0}
+                className="flex flex-col items-center"
+              >
                 <time
                   dateTime={post.date}
                   className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#5E594F]"
@@ -61,7 +66,7 @@ export default function BlogsPage() {
                     {post.summary}
                   </p>
                 ) : null}
-              </article>
+              </ScrollReveal>
             </li>
           ))}
         </ol>

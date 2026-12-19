@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { FoldMark } from "@/components/FoldMark";
 import { mdxComponents } from "@/components/MdxComponents";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { getAllBlogSlugs, getBlogPostBySlug } from "@/lib/blogs";
 
 interface BlogPostPageProps {
@@ -62,7 +62,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <>
       <ReadingProgress />
       <article className="mx-auto w-full max-w-[65ch] py-4 sm:py-6">
-        <header className="ink-enter mb-12 border-b border-[#1C1B18]/15 pb-10 text-center">
+        <ScrollReveal
+          as="header"
+          className="mb-12 border-b border-[#1C1B18]/15 pb-10 text-center"
+        >
           <div className="mb-5 flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#5E594F]">
             <time dateTime={post.date}>{post.formattedDate}</time>
             <span aria-hidden="true" className="text-[#1C1B18]/25">
@@ -80,12 +83,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {post.summary}
             </p>
           ) : null}
-        </header>
+        </ScrollReveal>
 
-        <div
-          style={{ "--enter-delay": "65ms" } as CSSProperties}
-          className="ink-enter text-left"
-        >
+        <div className="text-left">
           <MDXRemote
             source={post.content}
             components={mdxComponents}
@@ -93,7 +93,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           />
         </div>
 
-        <footer className="mt-14 border-t border-[#1C1B18]/15 pt-10 text-center">
+        <ScrollReveal
+          as="footer"
+          className="mt-14 border-t border-[#1C1B18]/15 pt-10 text-center"
+        >
           <div className="mb-6 flex justify-center text-[#1C1B18]/40">
             <FoldMark className="h-4 w-4" />
           </div>
@@ -106,7 +109,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </span>{" "}
             All writing
           </Link>
-        </footer>
+        </ScrollReveal>
       </article>
     </>
   );

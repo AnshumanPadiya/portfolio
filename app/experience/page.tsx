@@ -1,5 +1,5 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { experience } from "@/data/experience";
 
 export const metadata: Metadata = {
@@ -12,8 +12,10 @@ function HighlightList({ items }: { readonly items: readonly string[] }) {
   return (
     <ul className="mx-auto w-full max-w-[56ch] space-y-3 text-[16.5px] leading-[1.75] text-[#1C1B18]/90">
       {items.map((bullet, index) => (
-        <li
+        <ScrollReveal
           key={index}
+          as="li"
+          delay={Math.min(index * 55, 165)}
           className="grid grid-cols-[auto_1fr] gap-2.5 text-justify hyphens-auto"
         >
           <span
@@ -23,7 +25,7 @@ function HighlightList({ items }: { readonly items: readonly string[] }) {
             —
           </span>
           <span>{bullet}</span>
-        </li>
+        </ScrollReveal>
       ))}
     </ul>
   );
@@ -35,7 +37,7 @@ export default function ExperiencePage() {
       aria-labelledby="experience-heading"
       className="mx-auto w-full max-w-[65ch] py-4 text-center sm:py-6"
     >
-      <header className="ink-enter mb-12">
+      <ScrollReveal as="header" className="mb-12">
         <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E594F]">
           Curriculum Vitae
         </p>
@@ -45,56 +47,60 @@ export default function ExperiencePage() {
         >
           Experience
         </h1>
-      </header>
+      </ScrollReveal>
 
-      <ol
-        style={{ "--enter-delay": "60ms" } as CSSProperties}
-        className="ink-enter divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15"
-      >
-        {experience.map((item) => (
+      <ol className="divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15">
+        {experience.map((item, index) => (
           <li
             key={`${item.company}-${item.duration}`}
             className="py-9 sm:py-10"
           >
             <article className="flex flex-col items-center">
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#5E594F]">
-                <span>{item.duration}</span>
-                {item.location ? (
-                  <>
-                    <span aria-hidden="true" className="mx-2 text-[#1C1B18]/25">
-                      ·
-                    </span>
-                    <span>{item.location}</span>
-                  </>
-                ) : null}
-              </p>
+              <ScrollReveal
+                delay={index === 0 ? 80 : 0}
+                className="flex flex-col items-center"
+              >
+                <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#5E594F]">
+                  <span>{item.duration}</span>
+                  {item.location ? (
+                    <>
+                      <span aria-hidden="true" className="mx-2 text-[#1C1B18]/25">
+                        ·
+                      </span>
+                      <span>{item.location}</span>
+                    </>
+                  ) : null}
+                </p>
 
-              <h2 className="font-serif text-[22px] font-normal text-[#1C1B18] leading-[1.35]">
-                {item.role}
-              </h2>
+                <h2 className="font-serif text-[22px] font-normal text-[#1C1B18] leading-[1.35]">
+                  {item.role}
+                </h2>
 
-              <p className="mb-6 font-serif italic text-[17.5px] text-[#4B473F]">
-                {item.companyUrl ? (
-                  <a
-                    href={item.companyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ink-link text-[#4B473F] hover:text-[#1C1B18]"
-                  >
-                    {item.company}
-                  </a>
-                ) : (
-                  item.company
-                )}
-              </p>
+                <p className="mb-6 font-serif italic text-[17.5px] text-[#4B473F]">
+                  {item.companyUrl ? (
+                    <a
+                      href={item.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ink-link text-[#4B473F] hover:text-[#1C1B18]"
+                    >
+                      {item.company}
+                    </a>
+                  ) : (
+                    item.company
+                  )}
+                </p>
+              </ScrollReveal>
 
               {item.sections && item.sections.length > 0 ? (
                 <div className="w-full space-y-7">
                   {item.sections.map((section) => (
                     <div key={section.heading} className="w-full">
-                      <h3 className="mb-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-[#5E594F]">
-                        {section.heading}
-                      </h3>
+                      <ScrollReveal>
+                        <h3 className="mb-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-[#5E594F]">
+                          {section.heading}
+                        </h3>
+                      </ScrollReveal>
                       <HighlightList items={section.highlights} />
                     </div>
                   ))}

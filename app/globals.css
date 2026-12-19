@@ -149,15 +149,55 @@
   stroke-opacity: 0.9;
 }
 
-/* Whisper-quiet "ink settle" entrance */
-@keyframes ink-settle {
-  from {
+/* Unhurried ink-reveal and hairline scroll animations */
+@keyframes ink-reveal {
+  0% {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(10px);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 38%,
+      transparent 58%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 38%,
+      transparent 58%,
+      transparent 100%
+    );
+    -webkit-mask-size: 100% 280%;
+    mask-size: 100% 280%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0% 100%;
+    mask-position: 0% 100%;
   }
-  to {
+  100% {
     opacity: 1;
     transform: translateY(0);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 38%,
+      transparent 58%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 38%,
+      transparent 58%,
+      transparent 100%
+    );
+    -webkit-mask-size: 100% 280%;
+    mask-size: 100% 280%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
   }
 }
 
@@ -172,15 +212,42 @@
   }
 }
 
-.ink-enter {
-  animation: ink-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--enter-delay, 0ms);
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
-.rule-enter {
+[data-reveal="visible"] {
+  animation: ink-reveal 850ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--reveal-delay, 0ms) backwards;
+}
+
+/* Prevent double animation when MDX blocks nest inside Notes/blockquotes */
+[data-reveal] [data-reveal] {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+[data-reveal-rule="hidden"] {
+  opacity: 0;
+  transform: scaleX(0);
   transform-origin: center;
-  animation: rule-draw 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--enter-delay, 0ms);
+}
+
+[data-reveal-rule="visible"] {
+  transform-origin: center;
+  animation: rule-draw 900ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--reveal-delay, 0ms) backwards;
+}
+
+/* Flanking hairlines on FoldRule expand outward from the center emblem */
+[data-reveal="hidden"] .fold-rule-line {
+  transform: scaleX(0);
+}
+
+[data-reveal="visible"] .fold-rule-line {
+  animation: rule-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
 }
 
 /* Editorial reading-focus dimming on index lists (fine-pointer devices only) */
@@ -195,8 +262,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ink-enter,
-  .rule-enter {
+  [data-reveal="hidden"],
+  [data-reveal="visible"],
+  [data-reveal-rule="hidden"],
+  [data-reveal-rule="visible"],
+  [data-reveal="hidden"] .fold-rule-line,
+  [data-reveal="visible"] .fold-rule-line {
+    opacity: 1;
+    transform: none;
     animation: none;
   }
 
