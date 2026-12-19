@@ -4,10 +4,6 @@ import { useEffect, useState, type MouseEvent } from "react";
 
 type Theme = "light" | "dark";
 
-interface DocumentWithViewTransition extends Document {
-  startViewTransition?: (updateCallback: () => void) => { finished: Promise<void> };
-}
-
 function applyTheme(next: Theme) {
   const root = document.documentElement;
   if (next === "dark") {
@@ -42,9 +38,8 @@ export function ThemeToggle() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const doc = document as DocumentWithViewTransition;
 
-    if (!doc.startViewTransition || prefersReduced) {
+    if (typeof document.startViewTransition !== "function" || prefersReduced) {
       applyTheme(next);
       setTheme(next);
       return;
@@ -63,7 +58,7 @@ export function ThemeToggle() {
     root.style.setProperty("--theme-y", `${y}px`);
     root.style.setProperty("--theme-r", `${maxRadius}px`);
 
-    doc.startViewTransition(() => {
+    document.startViewTransition(() => {
       applyTheme(next);
       setTheme(next);
     });
