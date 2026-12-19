@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 function HighlightList({ items }: { readonly items: readonly string[] }) {
   return (
-    <ul className="mx-auto w-full max-w-[56ch] space-y-3 text-[16.5px] leading-[1.75] text-ink/90">
+    <ul className="focus-list mx-auto w-full max-w-[56ch] space-y-3 text-[16.5px] leading-[1.75] text-ink/90">
       {items.map((bullet, index) => (
         <ScrollReveal
           key={index}
@@ -49,7 +49,7 @@ export default function ExperiencePage() {
         </h1>
       </ScrollReveal>
 
-      <ol className="divide-y divide-ink/15 border-t border-b border-ink/15">
+      <ol className="focus-list divide-y divide-ink/15 border-t border-b border-ink/15">
         {experience.map((item, index) => (
           <li
             key={`${item.company}-${item.duration}`}
@@ -93,7 +93,7 @@ export default function ExperiencePage() {
               </ScrollReveal>
 
               {item.sections && item.sections.length > 0 ? (
-                <div className="w-full space-y-7">
+                <div className="focus-group w-full space-y-7">
                   {item.sections.map((section) => (
                     <div key={section.heading} className="w-full">
                       <ScrollReveal>

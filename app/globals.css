@@ -368,13 +368,24 @@ html[data-theme="light"] {
   animation: rule-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
 }
 
-/* Editorial reading-focus dimming on index lists (fine-pointer devices only) */
-.focus-list > li {
+/* Editorial reading-focus dimming (fine-pointer devices only) */
+.focus-list > li,
+.focus-group > * {
   transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.focus-links > a {
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-decoration-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .focus-list:has(> li:hover) > li:not(:hover) {
+  .focus-list:has(> li:hover) > li:not(:hover),
+  .focus-group:has(> *:hover) > *:not(:hover),
+  .focus-links:has(> a:hover) > a:not(:hover) {
     opacity: 0.45;
   }
 }
@@ -405,6 +416,8 @@ html[data-theme="light"] {
   .arrow-ne,
   .arrow-w,
   .focus-list > li,
+  .focus-group > *,
+  .focus-links > a,
   .ink-link {
     transition: none;
   }

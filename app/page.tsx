@@ -30,7 +30,7 @@ export default function HomePage() {
 
       <InkConstellation />
 
-      <div className="w-full space-y-5 text-justify hyphens-auto text-[18px] leading-[1.75] text-ink/90">
+      <div className="focus-group w-full space-y-5 text-justify hyphens-auto text-[18px] leading-[1.75] text-ink/90">
         {siteConfig.bio.map((paragraph, index) => (
           <ScrollReveal key={index} delay={240 + index * 120}>
             {index === siteConfig.bio.length - 1 ? (
@@ -53,7 +53,7 @@ export default function HomePage() {
         as="nav"
         aria-label="Contact and profiles"
         delay={ruleDelay + 90}
-        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-ink-muted"
+        className="focus-links flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-ink-muted"
       >
         {siteConfig.links.map((link, index) => (
           <Fragment key={link.label}>
