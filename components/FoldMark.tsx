@@ -31,6 +31,7 @@ export function FoldMark({ className = "h-3.5 w-3.5" }: FoldMarkProps) {
         stroke="currentColor"
         strokeWidth="0.85"
         strokeOpacity="0.7"
+        className="fold-crease"
       />
     </svg>
   );

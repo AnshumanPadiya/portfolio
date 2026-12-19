@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { experience } from "@/data/experience";
 
@@ -34,7 +35,7 @@ export default function ExperiencePage() {
       aria-labelledby="experience-heading"
       className="mx-auto w-full max-w-[65ch] py-4 text-center sm:py-6"
     >
-      <header className="mb-12">
+      <header className="ink-enter mb-12">
         <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E594F]">
           Curriculum Vitae
         </p>
@@ -46,7 +47,10 @@ export default function ExperiencePage() {
         </h1>
       </header>
 
-      <ol className="divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15">
+      <ol
+        style={{ "--enter-delay": "60ms" } as CSSProperties}
+        className="ink-enter divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15"
+      >
         {experience.map((item) => (
           <li
             key={`${item.company}-${item.duration}`}

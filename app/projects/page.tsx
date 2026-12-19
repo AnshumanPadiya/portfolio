@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
 
@@ -13,7 +14,7 @@ export default function ProjectsPage() {
       aria-labelledby="projects-heading"
       className="mx-auto w-full max-w-[65ch] py-4 text-center sm:py-6"
     >
-      <header className="mb-12">
+      <header className="ink-enter mb-12">
         <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E594F]">
           Selected Works
         </p>
@@ -25,7 +26,10 @@ export default function ProjectsPage() {
         </h1>
       </header>
 
-      <ol className="divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15">
+      <ol
+        style={{ "--enter-delay": "60ms" } as CSSProperties}
+        className="ink-enter focus-list divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15"
+      >
         {projects.map((project) => (
           <li key={project.title} className="py-8 sm:py-9">
             <article className="flex flex-col items-center">
@@ -64,7 +68,10 @@ export default function ProjectsPage() {
                       rel="noopener noreferrer"
                       className="ink-link text-[#4B473F] hover:text-[#1C1B18]"
                     >
-                      {project.demoLabel ?? "Demo"} ↗
+                      {project.demoLabel ?? "Demo"}{" "}
+                      <span aria-hidden="true" className="arrow-ne">
+                        ↗
+                      </span>
                     </a>
                     <span
                       aria-hidden="true"
@@ -80,7 +87,10 @@ export default function ProjectsPage() {
                   rel="noopener noreferrer"
                   className="ink-link text-[#4B473F] hover:text-[#1C1B18]"
                 >
-                  {project.linkLabel ?? "View project"} ↗
+                  {project.linkLabel ?? "View project"}{" "}
+                  <span aria-hidden="true" className="arrow-ne">
+                    ↗
+                  </span>
                 </a>
               </div>
             </article>

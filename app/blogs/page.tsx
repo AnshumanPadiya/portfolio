@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllBlogPosts } from "@/lib/blogs";
@@ -16,7 +17,7 @@ export default function BlogsPage() {
       aria-labelledby="blogs-heading"
       className="mx-auto w-full max-w-[65ch] py-4 text-center sm:py-6"
     >
-      <header className="mb-12">
+      <header className="ink-enter mb-12">
         <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E594F]">
           Notebook &amp; Essays
         </p>
@@ -29,13 +30,16 @@ export default function BlogsPage() {
       </header>
 
       {posts.length === 0 ? (
-        <p className="text-[17px] italic text-[#4B473F]">
+        <p className="ink-enter text-[17px] italic text-[#4B473F]">
           No essays published yet. Add a markdown or MDX file to{" "}
           <code className="font-mono text-[13px] not-italic">content/blogs</code>{" "}
           to begin.
         </p>
       ) : (
-        <ol className="divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15">
+        <ol
+          style={{ "--enter-delay": "60ms" } as CSSProperties}
+          className="ink-enter focus-list divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15"
+        >
           {posts.map((post) => (
             <li key={post.slug} className="py-8 sm:py-9">
               <article className="flex flex-col items-center">

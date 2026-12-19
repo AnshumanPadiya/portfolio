@@ -3,7 +3,7 @@ import { FoldMark } from "@/components/FoldMark";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex w-full max-w-[54ch] flex-col items-center py-12 text-center">
+    <section className="ink-enter mx-auto flex w-full max-w-[54ch] flex-col items-center py-12 text-center">
       <FoldMark className="mb-5 h-5 w-5 text-[#1C1B18]/45" />
       <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E594F]">
         404 — Blank Folio
@@ -18,7 +18,10 @@ export default function NotFound() {
         href="/"
         className="ink-link font-mono text-[11.5px] uppercase tracking-[0.14em] text-[#4B473F] hover:text-[#1C1B18]"
       >
-        ← Return home
+        <span aria-hidden="true" className="arrow-w">
+          ←
+        </span>{" "}
+        Return home
       </Link>
     </section>
   );

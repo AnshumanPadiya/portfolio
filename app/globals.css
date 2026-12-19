@@ -101,9 +101,119 @@
   text-decoration-color: rgba(28, 27, 24, 0.28);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  transition: text-decoration-color 150ms ease, opacity 150ms ease;
+  transition:
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-decoration-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ink-link:hover {
-  text-decoration-color: #1C1B18;
+  text-decoration-color: #8A4A32;
+}
+
+/* Micro-gliding directional glyphs inside links */
+.arrow-ne,
+.arrow-w {
+  display: inline-block;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ink-link:hover .arrow-ne,
+.group:hover .arrow-ne {
+  transform: translate(2px, -2px);
+  color: #8A4A32;
+}
+
+.ink-link:hover .arrow-w,
+.group:hover .arrow-w {
+  transform: translateX(-3px);
+  color: #8A4A32;
+}
+
+/* Origami inner-crease flip on FoldMark */
+.fold-crease {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 280ms ease,
+    stroke-opacity 280ms ease;
+}
+
+.group:hover .fold-crease,
+.group:focus-visible .fold-crease {
+  transform: scaleX(-1);
+  stroke: #8A4A32;
+  stroke-opacity: 0.9;
+}
+
+/* Whisper-quiet "ink settle" entrance */
+@keyframes ink-settle {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.ink-enter {
+  animation: ink-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.rule-enter {
+  transform-origin: center;
+  animation: rule-draw 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* Editorial reading-focus dimming on index lists (fine-pointer devices only) */
+.focus-list > li {
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .focus-list:has(> li:hover) > li:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-enter,
+  .rule-enter {
+    animation: none;
+  }
+
+  .fold-crease,
+  .arrow-ne,
+  .arrow-w,
+  .focus-list > li,
+  .ink-link {
+    transition: none;
+  }
+
+  .group:hover .fold-crease,
+  .group:focus-visible .fold-crease,
+  .ink-link:hover .arrow-ne,
+  .group:hover .arrow-ne,
+  .ink-link:hover .arrow-w,
+  .group:hover .arrow-w {
+    transform: none;
+  }
 }
