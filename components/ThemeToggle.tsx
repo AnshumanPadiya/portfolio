@@ -6,8 +6,8 @@ type Theme = "light" | "dark";
 
 function applyTheme(next: Theme) {
   const root = document.documentElement;
-  if (next === "dark") {
-    root.dataset.theme = "dark";
+  if (next === "light") {
+    root.dataset.theme = "light";
   } else {
     delete root.dataset.theme;
   }
@@ -20,16 +20,16 @@ function applyTheme(next: Theme) {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", next === "dark" ? "#181613" : "#E3D5BD");
+    meta.setAttribute("content", next === "light" ? "#E3D5BD" : "#181613");
   }
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     const initial: Theme =
-      document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme === "light" ? "light" : "dark";
     setTheme(initial);
   }, []);
 

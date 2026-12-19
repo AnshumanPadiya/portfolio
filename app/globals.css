@@ -1,26 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --bg-parchment: #E3D5BD;
-  --bg-parchment-deep: #D8C7AA;
-  --ink: #1C1B18;
-  --ink-muted: #4B473F;
-  --ink-faint: #5E594F;
-  --ink-accent: #8A4A32;
-  --ink-underline: rgba(28, 27, 24, 0.28);
-  --selection-bg: rgba(138, 74, 50, 0.16);
-  --focus-ring: rgba(28, 27, 24, 0.55);
-  --top-glow: rgba(237, 224, 200, 0.32);
-  --vignette-edge: rgba(126, 98, 62, 0.14);
-  --ruled-line: rgba(28, 27, 24, 0.017);
-  --sheen-color: rgba(255, 248, 232, 0.24);
-  --grain-blend: multiply;
-  --grain-opacity: 0.085;
-  --pulp-opacity: 0.045;
-  color-scheme: light;
-}
-
-html[data-theme="dark"] {
   --bg-parchment: #181613;
   --bg-parchment-deep: #221F1A;
   --ink: #E6DAC6;
@@ -38,6 +18,26 @@ html[data-theme="dark"] {
   --grain-opacity: 0.032;
   --pulp-opacity: 0.022;
   color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg-parchment: #E3D5BD;
+  --bg-parchment-deep: #D8C7AA;
+  --ink: #1C1B18;
+  --ink-muted: #4B473F;
+  --ink-faint: #5E594F;
+  --ink-accent: #8A4A32;
+  --ink-underline: rgba(28, 27, 24, 0.28);
+  --selection-bg: rgba(138, 74, 50, 0.16);
+  --focus-ring: rgba(28, 27, 24, 0.55);
+  --top-glow: rgba(237, 224, 200, 0.32);
+  --vignette-edge: rgba(126, 98, 62, 0.14);
+  --ruled-line: rgba(28, 27, 24, 0.017);
+  --sheen-color: rgba(255, 248, 232, 0.24);
+  --grain-blend: multiply;
+  --grain-opacity: 0.085;
+  --pulp-opacity: 0.045;
+  color-scheme: light;
 }
 
 @theme inline {

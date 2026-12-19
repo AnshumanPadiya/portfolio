@@ -6,7 +6,7 @@ import { TopNav } from "@/components/TopNav";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 
-const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#181613");}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem("theme")==="light"){document.documentElement.dataset.theme="light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#E3D5BD");}}catch(e){}})();`;
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -23,7 +23,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#E3D5BD",
+  themeColor: "#181613",
 };
 
 export const metadata: Metadata = {
