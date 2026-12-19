@@ -13,7 +13,7 @@ There are broadly two types of queues:
 - Standard Queue.
 - FIFO Queue.
 
-In our implementation, we will be using the Standard Queue because of the following reasons:
+In our implementation, we will be using the Standard Queue<Sidenote label="1">Standard queues guarantee at-least-once delivery and best-effort ordering, so payment consumers should always be idempotent.</Sidenote> because of the following reasons:
 
 - Cost-effective (it is about 25% cheaper than FIFO queues).
 - Does not create interdependencies between our services.
@@ -43,25 +43,12 @@ Okay, now let's get started with our implementation of dead letter queues.
 
 ## Implementation: Payment Consumer
 
-```text
-┌──────────────┐       ┌──────────────────┐       ┌──────────────────┐
-│ checkout-api │ ────▶ │ newPaymentQueue  │ ────▶ │ payment-consumer │
-│    (ECS)     │       │ (Standard Queue) │       │      (ECS)       │
-└──────────────┘       └──────────────────┘       └──────────────────┘
-                               ▲                            │
-                               │                            │ max retries (10)
-                         redrive policy                     │ exceeded
-                               │                            ▼
-                               │                  ┌──────────────────┐
-                               └───────────────── │  newPaymentDlq   │ ──▶ Slack Alert
-                                                  │      (DLQ)       │
-                                                  └──────────────────┘
-```
+<SqsDlqDiagram />
 
 Let's first try to understand what is going on! As you can see, there are 2 ECS services—`checkout-api` and `payment-consumer`—which communicate via `newPaymentQueue`.
 
 1. Here, `checkout-api` pushes the message to `newPaymentQueue`, and `payment-consumer`, as the name suggests, consumes the messages that are inside `newPaymentQueue`. Since we are using a Standard Queue, the processing of the messages may happen in any order.
-2. AWS SQS allows us to set a **visibility timeout** that puts the message in a locked state. Because SQS consumers can use multiple threads to process messages, the visibility timeout basically locks a message for a defined period of time so other threads cannot access it simultaneously.
+2. AWS SQS allows us to set a **visibility timeout**<Sidenote label="2">Set the visibility timeout safely above your p99 consumer duration so slow jobs aren't prematurely picked up by a second worker.</Sidenote> that puts the message in a locked state. Because SQS consumers can use multiple threads to process messages, the visibility timeout basically locks a message for a defined period of time so other threads cannot access it simultaneously.
 3. A processed message then moves forward without any complications. However, if a message fails to be processed and the number of retries reaches its limit—say 10 in our case—the message is automatically moved to `newPaymentDlq`.
 4. After every new entry inside `newPaymentDlq`, a Slack alert is sent to notify the developers.
 5. The messages inside `newPaymentDlq` can be moved back to `newPaymentQueue` (the source/primary queue) using a redrive policy once the underlying issue is fixed.

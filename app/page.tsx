@@ -1,4 +1,6 @@
 import { Fragment } from "react";
+import { BioTopicsLine } from "@/components/BioTopicsLine";
+import { CopyEmailLink } from "@/components/CopyEmailLink";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { siteConfig } from "@/data/site";
 
@@ -11,7 +13,7 @@ export default function HomePage() {
       className="mx-auto flex w-full max-w-[65ch] flex-col items-center py-6 text-center sm:py-10"
     >
       <ScrollReveal delay={0}>
-        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E594F]">
+        <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint">
           {siteConfig.eyebrow}
         </p>
       </ScrollReveal>
@@ -19,16 +21,20 @@ export default function HomePage() {
       <ScrollReveal delay={100}>
         <h1
           id="who-am-i-heading"
-          className="mb-8 font-serif text-[34px] font-normal tracking-[-0.02em] text-[#1C1B18] sm:text-[40px] leading-[1.2]"
+          className="mb-8 font-serif text-[34px] font-normal tracking-[-0.02em] text-ink sm:text-[40px] leading-[1.2]"
         >
           {siteConfig.fullName}
         </h1>
       </ScrollReveal>
 
-      <div className="w-full space-y-5 text-justify hyphens-auto text-[18px] leading-[1.75] text-[#1C1B18]/90">
+      <div className="w-full space-y-5 text-justify hyphens-auto text-[18px] leading-[1.75] text-ink/90">
         {siteConfig.bio.map((paragraph, index) => (
           <ScrollReveal key={index} delay={200 + index * 120}>
-            <p>{paragraph}</p>
+            {index === siteConfig.bio.length - 1 ? (
+              <BioTopicsLine text={paragraph} />
+            ) : (
+              <p>{paragraph}</p>
+            )}
           </ScrollReveal>
         ))}
       </div>
@@ -37,30 +43,34 @@ export default function HomePage() {
         as="hr"
         variant="rule"
         delay={ruleDelay}
-        className="my-9 w-10 border-0 border-t border-[#1C1B18]/15"
+        className="my-9 w-10 border-0 border-t border-ink/15"
       />
 
       <ScrollReveal
         as="nav"
         aria-label="Contact and profiles"
         delay={ruleDelay + 90}
-        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-[#4B473F]"
+        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-ink-muted"
       >
         {siteConfig.links.map((link, index) => (
           <Fragment key={link.label}>
             {index > 0 ? (
-              <span aria-hidden="true" className="text-[#1C1B18]/25 select-none">
+              <span aria-hidden="true" className="text-ink/25 select-none">
                 ·
               </span>
             ) : null}
-            <a
-              href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
-              className="ink-link text-[#4B473F] hover:text-[#1C1B18]"
-            >
-              {link.label}
-            </a>
+            {link.href.startsWith("mailto:") ? (
+              <CopyEmailLink label={link.label} href={link.href} />
+            ) : (
+              <a
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className="ink-link text-ink-muted hover:text-ink"
+              >
+                {link.label}
+              </a>
+            )}
           </Fragment>
         ))}
       </ScrollReveal>

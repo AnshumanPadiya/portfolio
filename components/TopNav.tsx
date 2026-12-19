@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FoldMark } from "@/components/FoldMark";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { siteConfig } from "@/data/site";
 
 const useIsomorphicLayoutEffect =
@@ -103,14 +104,18 @@ export function TopNav() {
   }, [measure]);
 
   return (
-    <header className="w-full max-w-2xl mx-auto px-6 pt-10 pb-6 sm:pt-14 sm:pb-8">
+    <header className="relative w-full max-w-2xl mx-auto px-6 pt-10 pb-6 sm:pt-14 sm:pb-8">
+      <div className="absolute right-6 top-9 sm:top-13">
+        <ThemeToggle />
+      </div>
+
       <div className="flex flex-col items-center gap-4 text-center">
         <Link
           href="/"
           aria-label={`${siteConfig.name} — Home`}
-          className="group inline-flex items-center gap-2 text-sm tracking-[0.04em] text-[#1C1B18] opacity-85 hover:opacity-100 transition-opacity duration-200"
+          className="group inline-flex items-center gap-2 text-sm tracking-[0.04em] text-ink opacity-85 hover:opacity-100 transition-opacity duration-200"
         >
-          <FoldMark className="h-3.5 w-3.5 text-[#1C1B18]/70 transition-colors duration-200 group-hover:text-[#1C1B18]" />
+          <FoldMark className="h-3.5 w-3.5 text-ink/70 transition-colors duration-200 group-hover:text-ink" />
           <span className="font-serif italic text-[17px] leading-none">
             {siteConfig.name}
           </span>
@@ -134,8 +139,8 @@ export function TopNav() {
                 className={[
                   "relative pb-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-[color,opacity] duration-200",
                   active
-                    ? "text-[#1C1B18] opacity-100"
-                    : "text-[#4B473F] opacity-75 hover:opacity-100 hover:text-[#1C1B18]",
+                    ? "text-ink opacity-100"
+                    : "text-ink-muted opacity-75 hover:opacity-100 hover:text-ink",
                 ].join(" ")}
               >
                 <span>{item.label}</span>
@@ -153,7 +158,7 @@ export function TopNav() {
               opacity: indicator.visible ? 0.8 : 0,
             }}
             className={[
-              "pointer-events-none absolute bottom-0 left-0 h-px origin-center bg-[#1C1B18] motion-reduce:transition-none",
+              "pointer-events-none absolute bottom-0 left-0 h-px origin-center bg-ink motion-reduce:transition-none",
               indicator.glide
                 ? "transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 : "transition-opacity duration-200 ease-out",

@@ -1,21 +1,61 @@
 @import "tailwindcss";
 
+:root {
+  --bg-parchment: #E3D5BD;
+  --bg-parchment-deep: #D8C7AA;
+  --ink: #1C1B18;
+  --ink-muted: #4B473F;
+  --ink-faint: #5E594F;
+  --ink-accent: #8A4A32;
+  --ink-underline: rgba(28, 27, 24, 0.28);
+  --selection-bg: rgba(138, 74, 50, 0.16);
+  --focus-ring: rgba(28, 27, 24, 0.55);
+  --top-glow: rgba(237, 224, 200, 0.32);
+  --vignette-edge: rgba(126, 98, 62, 0.14);
+  --ruled-line: rgba(28, 27, 24, 0.017);
+  --sheen-color: rgba(255, 248, 232, 0.24);
+  --grain-blend: multiply;
+  --grain-opacity: 0.085;
+  --pulp-opacity: 0.045;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg-parchment: #181613;
+  --bg-parchment-deep: #221F1A;
+  --ink: #E6DAC6;
+  --ink-muted: #B6AA96;
+  --ink-faint: #8F8575;
+  --ink-accent: #C77C5B;
+  --ink-underline: rgba(230, 218, 198, 0.28);
+  --selection-bg: rgba(199, 124, 91, 0.24);
+  --focus-ring: rgba(230, 218, 198, 0.55);
+  --top-glow: rgba(230, 205, 165, 0.055);
+  --vignette-edge: rgba(0, 0, 0, 0.38);
+  --ruled-line: rgba(230, 218, 198, 0.02);
+  --sheen-color: rgba(235, 205, 160, 0.07);
+  --grain-blend: screen;
+  --grain-opacity: 0.032;
+  --pulp-opacity: 0.022;
+  color-scheme: dark;
+}
+
 @theme inline {
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-parchment: #E3D5BD;
-  --color-parchment-deep: #D8C7AA;
-  --color-ink: #1C1B18;
-  --color-ink-muted: #474239;
-  --color-ink-faint: #595246;
-  --color-ink-accent: #8A4A32;
+  --color-parchment: var(--bg-parchment);
+  --color-parchment-deep: var(--bg-parchment-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-ink-accent: var(--ink-accent);
 }
 
 @layer base {
   html {
-    background-color: #E3D5BD;
-    color: #1C1B18;
+    background-color: var(--bg-parchment);
+    color: var(--ink);
     font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -24,40 +64,60 @@
   }
 
   body {
-    background-color: #E3D5BD;
+    background-color: var(--bg-parchment);
     background-image:
       radial-gradient(
         ellipse at 50% 0%,
-        rgba(237, 224, 200, 0.32) 0%,
-        rgba(227, 213, 189, 0) 55%
+        var(--top-glow) 0%,
+        transparent 55%
       ),
       radial-gradient(
         ellipse at 50% 50%,
-        rgba(227, 213, 189, 0) 48%,
-        rgba(126, 98, 62, 0.14) 100%
+        transparent 48%,
+        var(--vignette-edge) 100%
       ),
       repeating-linear-gradient(
         0deg,
-        rgba(28, 27, 24, 0.017) 0px,
-        rgba(28, 27, 24, 0.017) 1px,
+        var(--ruled-line) 0px,
+        var(--ruled-line) 1px,
         transparent 1px,
         transparent 4px
       );
     background-attachment: fixed;
-    color: #1C1B18;
+    color: var(--ink);
     min-height: 100dvh;
     line-height: 1.75;
   }
 
   ::selection {
-    background-color: rgba(138, 74, 50, 0.16);
-    color: #1C1B18;
+    background-color: var(--selection-bg);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline: 1.5px solid rgba(28, 27, 24, 0.55);
+    outline: 1.5px solid var(--focus-ring);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+}
+
+/* View Transition radial wash for Parchment ↔ Lamplight switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: lamplight-wash 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lamplight-wash {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 0px));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 0px));
   }
 }
 
@@ -67,7 +127,7 @@
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--grain-blend);
 }
 
 .paper-grain::before,
@@ -80,7 +140,7 @@
 
 /* Fine desaturated fiber grain */
 .paper-grain::before {
-  opacity: 0.085;
+  opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.45' intercept='-0.22'/%3E%3CfeFuncG type='linear' slope='1.45' intercept='-0.22'/%3E%3CfeFuncB type='linear' slope='1.45' intercept='-0.22'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 220px 220px;
@@ -88,17 +148,31 @@
 
 /* Soft low-frequency handmade paper pulp variation */
 .paper-grain::after {
-  opacity: 0.045;
+  opacity: var(--pulp-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.025' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='480' height='480' filter='url(%23p)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 480px 480px;
 }
 
+/* Ambient desk-lamp paper sheen following pointer */
+.paper-sheen {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at var(--sheen-x, 50%) var(--sheen-y, 20%),
+    var(--sheen-color),
+    transparent 72%
+  );
+  transition: opacity 600ms ease;
+}
+
 /* Subtle editorial ink link treatment */
 .ink-link {
-  color: #1C1B18;
+  color: var(--ink);
   text-decoration-line: underline;
-  text-decoration-color: rgba(28, 27, 24, 0.28);
+  text-decoration-color: var(--ink-underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition:
@@ -108,7 +182,7 @@
 }
 
 .ink-link:hover {
-  text-decoration-color: #8A4A32;
+  text-decoration-color: var(--ink-accent);
 }
 
 /* Micro-gliding directional glyphs inside links */
@@ -123,13 +197,13 @@
 .ink-link:hover .arrow-ne,
 .group:hover .arrow-ne {
   transform: translate(2px, -2px);
-  color: #8A4A32;
+  color: var(--ink-accent);
 }
 
 .ink-link:hover .arrow-w,
 .group:hover .arrow-w {
   transform: translateX(-3px);
-  color: #8A4A32;
+  color: var(--ink-accent);
 }
 
 /* Origami inner-crease flip on FoldMark */
@@ -145,8 +219,26 @@
 .group:hover .fold-crease,
 .group:focus-visible .fold-crease {
   transform: scaleX(-1);
-  stroke: #8A4A32;
+  stroke: var(--ink-accent);
   stroke-opacity: 0.9;
+}
+
+/* Hairline pulse ring for DLQ Slack alert */
+@keyframes ink-ping {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.ink-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ink-ping 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Unhurried ink-reveal and hairline scroll animations */
@@ -170,8 +262,10 @@
     );
     -webkit-mask-size: 100% 280%;
     mask-size: 100% 280%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-clip: no-clip;
+    mask-clip: no-clip;
     -webkit-mask-position: 0% 100%;
     mask-position: 0% 100%;
   }
@@ -194,8 +288,10 @@
     );
     -webkit-mask-size: 100% 280%;
     mask-size: 100% 280%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-clip: no-clip;
+    mask-clip: no-clip;
     -webkit-mask-position: 0% 0%;
     mask-position: 0% 0%;
   }
@@ -262,6 +358,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root),
+  .ink-ping {
+    animation: none;
+  }
+
+  .paper-sheen {
+    display: none;
+  }
+
   [data-reveal="hidden"],
   [data-reveal="visible"],
   [data-reveal-rule="hidden"],

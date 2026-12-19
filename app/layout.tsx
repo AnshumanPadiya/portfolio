@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { PaperSheen } from "@/components/PaperSheen";
 import { TopNav } from "@/components/TopNav";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
+
+const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#181613");}}catch(e){}})();`;
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -59,9 +62,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${newsreader.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="font-serif text-[#1C1B18] bg-[#E3D5BD] antialiased selection:bg-[#8A4A32]/15">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="font-serif text-ink bg-parchment antialiased selection:bg-ink-accent/15">
+        <PaperSheen />
         <div className="paper-grain" aria-hidden="true" />
         <div className="relative z-10 flex min-h-dvh flex-col">
           <TopNav />

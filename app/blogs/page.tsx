@@ -18,12 +18,12 @@ export default function BlogsPage() {
       className="mx-auto w-full max-w-[65ch] py-4 text-center sm:py-6"
     >
       <ScrollReveal as="header" className="mb-12">
-        <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#5E594F]">
+        <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint">
           Notebook &amp; Essays
         </p>
         <h1
           id="blogs-heading"
-          className="font-serif text-[32px] font-normal tracking-[-0.015em] text-[#1C1B18] leading-[1.25]"
+          className="font-serif text-[32px] font-normal tracking-[-0.015em] text-ink leading-[1.25]"
         >
           Blogs
         </h1>
@@ -31,7 +31,7 @@ export default function BlogsPage() {
 
       {posts.length === 0 ? (
         <ScrollReveal delay={90}>
-          <p className="text-[17px] italic text-[#4B473F]">
+          <p className="text-[17px] italic text-ink-muted">
             No essays published yet. Add a markdown or MDX file to{" "}
             <code className="font-mono text-[13px] not-italic">
               content/blogs
@@ -40,7 +40,7 @@ export default function BlogsPage() {
           </p>
         </ScrollReveal>
       ) : (
-        <ol className="focus-list divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15">
+        <ol className="focus-list divide-y divide-ink/15 border-t border-b border-ink/15">
           {posts.map((post, index) => (
             <li key={post.slug} className="py-8 sm:py-9">
               <ScrollReveal
@@ -50,19 +50,19 @@ export default function BlogsPage() {
               >
                 <time
                   dateTime={post.date}
-                  className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#5E594F]"
+                  className="mb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint"
                 >
                   {post.formattedDate}
                 </time>
 
-                <h2 className="mb-2.5 font-serif text-[23px] font-normal leading-[1.35] text-[#1C1B18]">
+                <h2 className="mb-2.5 font-serif text-[23px] font-normal leading-[1.35] text-ink">
                   <Link href={`/blogs/${post.slug}`} className="ink-link">
                     {post.title}
                   </Link>
                 </h2>
 
                 {post.summary ? (
-                  <p className="w-full max-w-[54ch] text-justify hyphens-auto text-[16.5px] leading-[1.7] text-[#4B473F]">
+                  <p className="w-full max-w-[54ch] text-justify hyphens-auto text-[16.5px] leading-[1.7] text-ink-muted">
                     {post.summary}
                   </p>
                 ) : null}

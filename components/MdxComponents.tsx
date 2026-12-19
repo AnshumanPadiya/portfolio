@@ -1,8 +1,11 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import Link from "next/link";
 import type { MDXComponents } from "next-mdx-remote-client/rsc";
+import { CodeBlock } from "@/components/CodeBlock";
 import { FoldMark } from "@/components/FoldMark";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { Sidenote } from "@/components/Sidenote";
+import { SqsDlqDiagram } from "@/components/SqsDlqDiagram";
 
 interface NoteProps {
   readonly title?: string;
@@ -12,9 +15,9 @@ interface NoteProps {
 function Note({ title, children }: NoteProps) {
   return (
     <ScrollReveal>
-      <aside className="my-8 border-l border-[#1C1B18]/25 bg-[#D8C7AA]/65 px-5 py-4 text-[16px] leading-[1.75] text-[#4B473F]">
+      <aside className="my-8 border-l border-ink/25 bg-parchment-deep/65 px-5 py-4 text-[16px] leading-[1.75] text-ink-muted">
         {title ? (
-          <p className="mb-1.5 text-center font-mono text-[10.5px] uppercase tracking-[0.15em] text-[#5E594F]">
+          <p className="mb-1.5 text-center font-mono text-[10.5px] uppercase tracking-[0.15em] text-ink-faint">
             {title}
           </p>
         ) : null}
@@ -29,12 +32,12 @@ function Note({ title, children }: NoteProps) {
 function FoldRule() {
   return (
     <ScrollReveal
-      className="my-10 flex items-center justify-center gap-4 text-[#1C1B18]/35"
+      className="my-10 flex items-center justify-center gap-4 text-ink/35"
       aria-hidden={true}
     >
-      <span className="fold-rule-line h-px w-12 origin-right bg-[#1C1B18]/15" />
+      <span className="fold-rule-line h-px w-12 origin-right bg-ink/15" />
       <FoldMark className="h-3 w-3" />
-      <span className="fold-rule-line h-px w-12 origin-left bg-[#1C1B18]/15" />
+      <span className="fold-rule-line h-px w-12 origin-left bg-ink/15" />
     </ScrollReveal>
   );
 }
@@ -70,10 +73,16 @@ function Anchor({
 export const mdxComponents: MDXComponents = {
   Note,
   FoldRule,
+  Sidenote,
+  SqsDlqDiagram: () => (
+    <ScrollReveal>
+      <SqsDlqDiagram />
+    </ScrollReveal>
+  ),
   h1: (props: ComponentPropsWithoutRef<"h1">) => (
     <ScrollReveal>
       <h1
-        className="mt-12 mb-4 text-center font-serif text-[28px] font-normal tracking-[-0.015em] text-[#1C1B18] leading-[1.3]"
+        className="mt-12 mb-4 text-center font-serif text-[28px] font-normal tracking-[-0.015em] text-ink leading-[1.3]"
         {...props}
       />
     </ScrollReveal>
@@ -81,7 +90,7 @@ export const mdxComponents: MDXComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <ScrollReveal>
       <h2
-        className="mt-11 mb-3.5 text-center font-serif text-[23px] font-normal tracking-[-0.01em] text-[#1C1B18] leading-[1.35]"
+        className="mt-11 mb-3.5 text-center font-serif text-[23px] font-normal tracking-[-0.01em] text-ink leading-[1.35]"
         {...props}
       />
     </ScrollReveal>
@@ -89,7 +98,7 @@ export const mdxComponents: MDXComponents = {
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
     <ScrollReveal>
       <h3
-        className="mt-8 mb-2.5 text-center font-serif text-[19px] font-medium text-[#1C1B18] leading-[1.4]"
+        className="mt-8 mb-2.5 text-center font-serif text-[19px] font-medium text-ink leading-[1.4]"
         {...props}
       />
     </ScrollReveal>
@@ -97,7 +106,7 @@ export const mdxComponents: MDXComponents = {
   p: (props: ComponentPropsWithoutRef<"p">) => (
     <ScrollReveal>
       <p
-        className="mb-5 text-justify hyphens-auto text-[18px] leading-[1.75] text-[#1C1B18]/90"
+        className="mb-5 text-justify hyphens-auto text-[18px] leading-[1.75] text-ink/90"
         {...props}
       />
     </ScrollReveal>
@@ -106,7 +115,7 @@ export const mdxComponents: MDXComponents = {
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
     <ScrollReveal>
       <ul
-        className="mb-6 list-disc pl-6 space-y-2 text-[17.5px] leading-[1.75] text-[#1C1B18]/90 marker:text-[#5E594F]"
+        className="mb-6 list-disc pl-6 space-y-2 text-[17.5px] leading-[1.75] text-ink/90 marker:text-ink-faint"
         {...props}
       />
     </ScrollReveal>
@@ -114,7 +123,7 @@ export const mdxComponents: MDXComponents = {
   ol: (props: ComponentPropsWithoutRef<"ol">) => (
     <ScrollReveal>
       <ol
-        className="mb-6 list-decimal pl-6 space-y-2 text-[17.5px] leading-[1.75] text-[#1C1B18]/90 marker:font-mono marker:text-[13px] marker:text-[#5E594F]"
+        className="mb-6 list-decimal pl-6 space-y-2 text-[17.5px] leading-[1.75] text-ink/90 marker:font-mono marker:text-[13px] marker:text-ink-faint"
         {...props}
       />
     </ScrollReveal>
@@ -125,7 +134,7 @@ export const mdxComponents: MDXComponents = {
   blockquote: (props: ComponentPropsWithoutRef<"blockquote">) => (
     <ScrollReveal>
       <blockquote
-        className="my-7 border-l border-[#1C1B18]/25 pl-5 text-justify hyphens-auto font-serif italic text-[18px] leading-[1.75] text-[#4B473F]"
+        className="my-7 border-l border-ink/25 pl-5 text-justify hyphens-auto font-serif italic text-[18px] leading-[1.75] text-ink-muted"
         {...props}
       />
     </ScrollReveal>
@@ -134,25 +143,22 @@ export const mdxComponents: MDXComponents = {
     <ScrollReveal
       as="hr"
       variant="rule"
-      className="my-10 mx-auto w-16 border-0 border-t border-[#1C1B18]/15"
+      className="my-10 mx-auto w-16 border-0 border-t border-ink/15"
     />
   ),
   code: (props: ComponentPropsWithoutRef<"code">) => (
     <code
-      className="rounded-[2px] bg-[#D8C7AA] px-1.5 py-0.5 font-mono text-[0.84em] text-[#1C1B18]"
+      className="rounded-[2px] bg-parchment-deep px-1.5 py-0.5 font-mono text-[0.84em] text-ink"
       {...props}
     />
   ),
   pre: (props: ComponentPropsWithoutRef<"pre">) => (
     <ScrollReveal>
-      <pre
-        className="my-7 overflow-x-auto border border-[#1C1B18]/15 bg-[#D8C7AA]/80 px-5 py-4 font-mono text-[13.5px] leading-[1.7] text-[#1C1B18] [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[inherit]"
-        {...props}
-      />
+      <CodeBlock {...props} />
     </ScrollReveal>
   ),
   strong: (props: ComponentPropsWithoutRef<"strong">) => (
-    <strong className="font-semibold text-[#1C1B18]" {...props} />
+    <strong className="font-semibold text-ink" {...props} />
   ),
   em: (props: ComponentPropsWithoutRef<"em">) => (
     <em className="italic" {...props} />
@@ -167,13 +173,13 @@ export const mdxComponents: MDXComponents = {
   ),
   th: (props: ComponentPropsWithoutRef<"th">) => (
     <th
-      className="border-b border-[#1C1B18]/20 pb-2 pr-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#4B473F]"
+      className="border-b border-ink/20 pb-2 pr-4 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted"
       {...props}
     />
   ),
   td: (props: ComponentPropsWithoutRef<"td">) => (
     <td
-      className="border-b border-[#1C1B18]/10 py-2.5 pr-4 text-[#1C1B18]/90"
+      className="border-b border-ink/10 py-2.5 pr-4 text-ink/90"
       {...props}
     />
   ),
